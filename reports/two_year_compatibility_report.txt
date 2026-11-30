@@ -1,0 +1,22 @@
+================================================================================
+  WEATHER REGIME DISCOVERY IN A NATIONAL BIG DATA ARCHIVE (SIH26069)
+  TWO-YEAR DATASET COMPATIBILITY REPORT: 2024 vs 2025
+  Generated: 2026-11-28 19:58:29
+================================================================================
+
+1. DATASET FILES COMPARED:
+   - Year 2024 Processed NetCDF: D:\ERA5_Raw_Archive\processed\era5_india_daily_2024.nc (138.90 MB)
+   - Year 2025 Processed NetCDF: D:\ERA5_Raw_Archive\processed\era5_india_daily_2025.nc (139.10 MB)
+
+2. COMPATIBILITY CHECKS:
+   - Variable Inventories : IDENTICAL (11 core features)
+   - Units & Schema       : 100% CONSISTENT across all 11 features
+   - Spatial Grid Array   : 100% NUMERICAL IDENTITY (Max diff < 1e-12)
+   - Resolution & Bounds  : 125 x 121 cells, 0.25° grid, 6°N–37°N, 68°E–98°E
+   - Dtype & Encodings    : IDENTICAL (float32, zlib complevel 4)
+   - Temporal Continuity  : EXACT (Year 2024 ends 2024-12-31, Year 2025 begins 2025-01-01)
+
+3. SUMMARY VERDICT:
+   Year 2024 and Year 2025 are 100% compatible for multi-year concatenated
+   analysis and seamless ingestion into the multi-decadal regime discovery pipeline.
+================================================================================

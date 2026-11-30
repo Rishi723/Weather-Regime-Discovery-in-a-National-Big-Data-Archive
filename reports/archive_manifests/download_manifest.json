@@ -1,0 +1,219 @@
+{
+  "project": "Weather Regime Discovery in a National Big Data Archive",
+  "problem_id": "SIH26069",
+  "study_domain": {
+    "north": 37.0,
+    "south": 6.0,
+    "west": 68.0,
+    "east": 98.0,
+    "resolution_deg": 0.25,
+    "grid_dimensions": {
+      "latitude_points": 125,
+      "longitude_points": 121,
+      "total_spatial_points": 15125
+    }
+  },
+  "archive_root": "D:\\ERA5_Raw_Archive",
+  "processed_root": "D:\\ERA5_Raw_Archive\\processed",
+  "manifest_last_updated": "2026-11-28T19:58:29.140528",
+  "years": {
+    "2015": {
+      "year": 2015,
+      "download_status": "pending",
+      "raw_file_path": null,
+      "raw_file_size_bytes": null,
+      "raw_sha256": null,
+      "processing_status": "pending",
+      "processed_file_path": null,
+      "processed_file_size_bytes": null,
+      "processed_sha256": null,
+      "validation_status": "pending",
+      "timestamps": {
+        "downloaded_at": null,
+        "processed_at": null,
+        "validated_at": null,
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2016": {
+      "year": 2016,
+      "download_status": "pending",
+      "raw_file_path": null,
+      "raw_file_size_bytes": null,
+      "raw_sha256": null,
+      "processing_status": "pending",
+      "processed_file_path": null,
+      "processed_file_size_bytes": null,
+      "processed_sha256": null,
+      "validation_status": "pending",
+      "timestamps": {
+        "downloaded_at": null,
+        "processed_at": null,
+        "validated_at": null,
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2017": {
+      "year": 2017,
+      "download_status": "pending",
+      "raw_file_path": null,
+      "raw_file_size_bytes": null,
+      "raw_sha256": null,
+      "processing_status": "pending",
+      "processed_file_path": null,
+      "processed_file_size_bytes": null,
+      "processed_sha256": null,
+      "validation_status": "pending",
+      "timestamps": {
+        "downloaded_at": null,
+        "processed_at": null,
+        "validated_at": null,
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2018": {
+      "year": 2018,
+      "download_status": "pending",
+      "raw_file_path": null,
+      "raw_file_size_bytes": null,
+      "raw_sha256": null,
+      "processing_status": "pending",
+      "processed_file_path": null,
+      "processed_file_size_bytes": null,
+      "processed_sha256": null,
+      "validation_status": "pending",
+      "timestamps": {
+        "downloaded_at": null,
+        "processed_at": null,
+        "validated_at": null,
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2019": {
+      "year": 2019,
+      "download_status": "pending",
+      "raw_file_path": null,
+      "raw_file_size_bytes": null,
+      "raw_sha256": null,
+      "processing_status": "pending",
+      "processed_file_path": null,
+      "processed_file_size_bytes": null,
+      "processed_sha256": null,
+      "validation_status": "pending",
+      "timestamps": {
+        "downloaded_at": null,
+        "processed_at": null,
+        "validated_at": null,
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2020": {
+      "year": 2020,
+      "download_status": "pending",
+      "raw_file_path": null,
+      "raw_file_size_bytes": null,
+      "raw_sha256": null,
+      "processing_status": "pending",
+      "processed_file_path": null,
+      "processed_file_size_bytes": null,
+      "processed_sha256": null,
+      "validation_status": "pending",
+      "timestamps": {
+        "downloaded_at": null,
+        "processed_at": null,
+        "validated_at": null,
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2021": {
+      "year": 2021,
+      "download_status": "verified",
+      "raw_file_path": "D:\\ERA5_Raw_Archive\\era5_india_hourly_2021.grib",
+      "raw_file_size_bytes": 1861552560,
+      "raw_sha256": "c7bc37fe62d075354ec41c931e93674f0c0de64f42f8d7cf02865d7a5d1caffe",
+      "processing_status": "verified",
+      "processed_file_path": "D:\\ERA5_Raw_Archive\\processed\\era5_india_daily_2021.nc",
+      "processed_file_size_bytes": 146545431,
+      "processed_sha256": "3fe3c94ca1289e9d255786303d85e1e74a614777a7bd2cdec8969d1f1c6f948f",
+      "validation_status": "passed",
+      "timestamps": {
+        "downloaded_at": "2026-11-28T02:37:45.301663",
+        "processed_at": "2026-11-28T02:43:40.043945",
+        "validated_at": "2026-11-28T02:43:40.043945",
+        "last_checked": "2026-11-28T02:43:40.043945"
+      }
+    },
+    "2022": {
+      "year": 2022,
+      "download_status": "verified",
+      "raw_file_path": "D:\\ERA5_Raw_Archive\\era5_india_hourly_2022.grib",
+      "raw_file_size_bytes": 1861552560,
+      "raw_sha256": "a63fd4d2a9d18778a68952c48e2b465a97089e3805c1206d90cfeaa5b2764534",
+      "processing_status": "verified",
+      "processed_file_path": "D:\\ERA5_Raw_Archive\\processed\\era5_india_daily_2022.nc",
+      "processed_file_size_bytes": 146367511,
+      "processed_sha256": "5b1dfc108f90884473346084f71e30f7890bcb148cc322947cca0963c4f72500",
+      "validation_status": "passed",
+      "timestamps": {
+        "downloaded_at": "2026-11-28T09:29:37.051186",
+        "processed_at": "2026-11-28T12:59:22.325904",
+        "validated_at": "2026-11-28T12:59:22.325904",
+        "last_checked": "2026-11-28T12:59:22.325904"
+      }
+    },
+    "2023": {
+      "year": 2023,
+      "download_status": "verified",
+      "raw_file_path": "D:\\ERA5_Raw_Archive\\era5_india_hourly_2023.grib",
+      "raw_file_size_bytes": 1861552560,
+      "raw_sha256": "c59c859b083bca5d192e133a00b93a9d05d34a03a89fc98914fe319e6a54fff8",
+      "processing_status": "verified",
+      "processed_file_path": "D:\\ERA5_Raw_Archive\\processed\\era5_india_daily_2023.nc",
+      "processed_file_size_bytes": 146352433,
+      "processed_sha256": "563dde8b5fd8cd16e52069ee9921736f547a7f40a613e3d7e43808cd6bff5c70",
+      "validation_status": "passed",
+      "timestamps": {
+        "downloaded_at": "2026-11-27T20:20:15+05:30",
+        "processed_at": "2026-11-27T22:36:45+05:30",
+        "validated_at": "2026-11-27T22:48:51+05:30",
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2024": {
+      "year": 2024,
+      "download_status": "verified",
+      "raw_file_path": "D:\\ERA5_Raw_Archive\\era5_india_hourly_2024.grib",
+      "raw_file_size_bytes": 1866652704,
+      "raw_sha256": "0b8338f21eedc1092253f853af25e443f04926ce176fae5ceb7453b9cfb3e90d",
+      "processing_status": "verified",
+      "processed_file_path": "D:\\ERA5_Raw_Archive\\processed\\era5_india_daily_2024.nc",
+      "processed_file_size_bytes": 145644444,
+      "processed_sha256": "74218950d93e992c43b2ddfa9934b263d0db048762fbb1d9322339efd6257db6",
+      "validation_status": "passed",
+      "timestamps": {
+        "downloaded_at": "2026-11-08T01:38:33+05:30",
+        "processed_at": "2026-11-13T20:30:00+05:30",
+        "validated_at": "2026-11-13T20:45:00+05:30",
+        "last_checked": "2026-11-27T23:35:00+05:30"
+      }
+    },
+    "2025": {
+      "year": 2025,
+      "download_status": "verified",
+      "raw_file_path": "D:\\ERA5_Raw_Archive\\era5_india_hourly_2025.grib",
+      "raw_file_size_bytes": 1861552560,
+      "raw_sha256": "7996098ca15072026358dac5f42d2eed488371a384b208e0e56b2c1ee71bd027",
+      "processing_status": "verified",
+      "processed_file_path": "D:\\ERA5_Raw_Archive\\processed\\era5_india_daily_2025.nc",
+      "processed_file_size_bytes": 145859710,
+      "processed_sha256": "edcaaf9389c36adbf029a904a6ea2ca0b6dde6c6b4f49636a2c2552609f22bbf",
+      "validation_status": "passed",
+      "timestamps": {
+        "downloaded_at": "2026-11-28T19:27:47.157195",
+        "processed_at": "2026-11-28T19:58:29.140528",
+        "validated_at": "2026-11-28T19:58:29.140528",
+        "last_checked": "2026-11-28T19:58:29.140528"
+      }
+    }
+  }
+}

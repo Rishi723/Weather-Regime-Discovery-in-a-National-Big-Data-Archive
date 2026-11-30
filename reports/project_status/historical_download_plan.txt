@@ -1,0 +1,165 @@
+================================================================================
+  WEATHER REGIME DISCOVERY IN A NATIONAL BIG DATA ARCHIVE (SIH26069)
+  TASK 6A: 30-YEAR HISTORICAL DATA DOWNLOAD & BATCH PROCESSING PLAN
+  Study Period : 1995–2024 (30 Years Inclusive)
+  Generated    : 2026-11-16
+================================================================================
+
+--------------------------------------------------------------------------------
+1. EXPERIMENTAL SCOPE & DOMAIN SPECIFICATION
+--------------------------------------------------------------------------------
+  * Study Period      : 1995–2024 inclusive (30 calendar years, 10,958 daily timestamps).
+  * Geographic Bounding: 6°N–37°N, 68°E–98°E (Covers continental India, Arabian Sea,
+                        Bay of Bengal, Western Ghats, and Tibetan/Himalayan boundaries).
+  * Spatial Grid      : Regular 0.25° x 0.25° latitude-longitude (125 x 121 = 15,125 cells).
+  * Temporal Structure: Hourly single-level observations (8,760 h/yr non-leap, 8,784 h/yr leap).
+  * Seven Core Variables:
+      1. 2m temperature (`t2m`, K)
+      2. 2m dewpoint temperature (`d2m`, K)
+      3. Total precipitation (`tp`, m)
+      4. 10m u-component of wind (`u10`, m/s)
+      5. 10m v-component of wind (`v10`, m/s)
+      6. Mean sea level pressure (`msl`, Pa)
+      7. Total cloud cover (`tcc`, 0–1 fraction)
+
+--------------------------------------------------------------------------------
+2. PROPOSED DIRECTORY ARCHITECTURE
+--------------------------------------------------------------------------------
+  To maintain project workspace integrity and leverage Drive D:'s 316.6 GB free capacity:
+
+  [Primary Workspace — Drive C: or OneDrive Workspace]
+  Weather_Regime_Discovery/
+  ├── data/
+  │   ├── processed/
+  │   │   ├── yearly/                       # Verified 1-year daily NetCDFs (~139 MB each)
+  │   │   │   ├── era5_india_daily_1995.nc
+  │   │   │   ├── ...
+  │   │   │   ├── era5_india_daily_2023.nc
+  │   │   │   └── era5_india_daily_2024.nc  # Preserved validated 2024 pilot
+  │   │   └── combined/                     # Master 30-year multi-decadal files
+  │   │       ├── era5_india_daily_1995_2024.nc (~4.1 GB compressed)
+  │   │       └── era5_india_climatology_1995_2024.nc (True 30-year WMO baseline)
+  ├── models/
+  │   ├── frozen_scalers_and_pca.pkl        # Fixed reference scalers & EOF eigenvectors
+  │   └── kmeans_k4_regime_model.pkl        # Fixed K=4 cluster centroids
+  ├── outputs/
+  │   ├── historical_regimes/               # 30-year regime time series & trend plots
+  │   └── regime_discovery/                 # 2024 baseline plots (preserved)
+  ├── reports/
+  │   ├── historical_download_readiness.txt
+  │   ├── historical_download_plan.txt
+  │   └── download_manifest.json            # Persistent JSON ledger of download status
+  └── src/
+      ├── check_storage.py                  # Storage & pre-flight checker
+      ├── download_era5_yearly.py           # Modular batch downloader
+      ├── preprocess_yearly.py              # Yearly batch processor (GRIB -> NetCDF)
+      └── project_multidecadal_regimes.py   # Frozen regime projector
+
+  [Raw Big Data Archive — Drive D:\ or E:\]
+  D:\ERA5_Raw_Archive/
+  ├── era5_india_hourly_1995.grib           (~1.74 GB)
+  ├── ...
+  ├── era5_india_hourly_2023.grib           (~1.74 GB)
+  └── era5_india_hourly_2024.grib           (Symlink or reference to data.grib)
+
+--------------------------------------------------------------------------------
+3. RELIABLE YEARLY BATCH DOWNLOAD & PROCESSING WORKFLOW
+--------------------------------------------------------------------------------
+  The workflow decouples download, validation, preprocessing, and verification into
+  an atomic, failure-tolerant pipeline for each year:
+
+  ```mermaid
+  flowchart TD
+      Start([Start Yearly Batch]) --> CheckManifest{Year in Manifest?}
+      CheckManifest -- Status = COMPLETED --> Skip[Skip Year - Already Done]
+      CheckManifest -- Status = PENDING/FAILED --> CheckDisk{Drive D: Free > 5 GB?}
+      CheckDisk -- No --> Halt[Halt with Low Disk Alert]
+      CheckDisk -- Yes --> SubmitCDS[Submit CDS API Request for Year Y]
+      SubmitCDS --> DownloadGRIB[Stream GRIB to D: ERA5_Raw_Archive]
+      DownloadGRIB --> VerifyGRIB{Size & GRIB Message Count Valid?}
+      VerifyGRIB -- No --> Retry[Retry with Exponential Backoff max 5x]
+      VerifyGRIB -- Yes --> Preprocess[Run Preprocessing: Hourly -> Daily NetCDF]
+      Preprocess --> VerifyNC{NetCDF Mathematical Assertion Passes?}
+      VerifyNC -- No --> Alert[Flag Error in Manifest]
+      VerifyNC -- Yes --> UpdateManifest[Record SHA256 & Mark COMPLETED in Manifest]
+      UpdateManifest --> NextYear([Proceed to Next Year])
+  ```
+
+  Step-by-Step Execution per Year:
+    Step 1 [Pre-Flight Check] : Confirm Drive D: has >= 5 GB free.
+    Step 2 [API Retrieval]    : Stream `reanalysis-era5-single-levels` via `cdsapi.Client()`.
+    Step 3 [Integrity Check]  : Verify size (1.70 GB to 1.85 GB), message count (61,320–61,488),
+                                compute SHA256, and test-open with `cfgrib`.
+    Step 4 [Preprocessing]    : Calculate derived variables (Celsius, hPa, wind speed & quivers,
+                                saturated vapor pressure RH, log1p precipitation).
+                                Group into exact 24h UTC daily means/min/max.
+    Step 5 [NetCDF Audit]     : Assert `daily_min <= daily_mean <= daily_max` across all cells.
+                                Check 0 NaNs. Compress with zlib level 4.
+    Step 6 [Manifest Update]  : Log completion timestamp, file size, and checksum in
+                                `reports/download_manifest.json`.
+
+--------------------------------------------------------------------------------
+4. RETRY HANDLING, EXPONENTIAL BACKOFF, AND NETWORK RESILIENCE
+--------------------------------------------------------------------------------
+  * CDS Request Queueing: CDS API requests often queue for 10–45 minutes during peak hours.
+  * Timeout & Retry Policy:
+      - Max Retries: 5 attempts per year.
+      - Backoff Schedule: Initial delay 30s, multiplying by 2x (30s, 60s, 120s, 240s, 480s).
+      - Idempotency: If interrupted, the script re-checks the manifest and resumes from
+        the exact uncompleted year without repeating already completed years.
+
+--------------------------------------------------------------------------------
+5. PERSISTENT LEDGER MANIFEST (reports/download_manifest.json)
+--------------------------------------------------------------------------------
+  Every year's state is recorded in a machine-readable JSON ledger tracking:
+    - Status: `PENDING`, `DOWNLOADING`, `PREPROCESSING`, `COMPLETED`, `FAILED`
+    - Full file path and size in bytes
+    - SHA256 cryptographic checksum
+    - Processing timestamps and retry counts
+    - Error notes / exception traces if failed
+
+--------------------------------------------------------------------------------
+6. CONSISTENT MULTI-YEAR MODEL APPLICATION (PREVENTING FEATURE DRIFT)
+--------------------------------------------------------------------------------
+  CRITICAL MACHINE LEARNING REQUIREMENT (TASK 5A AUDIT ALIGNMENT):
+  * The Problem of Moving Baselines:
+      If feature scalers (mean and standard deviation) or anomaly baselines are fitted
+      independently for each individual year, the feature spaces would have different
+      origins and unit variances. That would make multi-decadal regime comparison
+      mathematically invalid and create artificial regime shifts!
+  * The Solution — Frozen Climatological Normal & Projector:
+      1. Fixed Reference Mean:
+         Once all 30 years are daily-preprocessed, compute the TRUE 30-year climatological
+         mean $\overline{X}_{\text{clim}}(y, x)$ across 1995–2024 for each variable.
+      2. Fixed Area Weighting:
+         $w(\phi) = \sqrt{\cos(\phi_{\text{rad}})}$ is identical across all space and time.
+      3. Fixed Feature Standardization:
+         Scale anomalies by the frozen 30-year standard deviation $\sigma_{\text{clim}, v}$.
+      4. Fixed Spatial EOF Projector:
+         The spatial EOF loading patterns $\mathbf{E}$ (eigenvectors) from the 30-year
+         archive establish the permanent coordinate system.
+      5. Consistent Regime Mapping:
+         For any daily observation $\mathbf{x}(t)$ in any year:
+         $$\mathbf{z}(t) = \left( w \cdot \frac{\mathbf{x}(t) - \overline{\mathbf{x}}_{\text{clim}}}{\boldsymbol{\sigma}_{\text{clim}}} \right) \mathbf{E}$$
+         Cluster assignment uses the fixed cluster centroids:
+         $$k(t) = \arg\min_c \|\mathbf{z}(t) - \boldsymbol{\mu}_c\|_2$$
+      This guarantees strict mathematical consistency and enables genuine multi-decadal
+      regime frequency and trend analysis.
+
+--------------------------------------------------------------------------------
+7. PHASED ROLLOUT ROADMAP
+--------------------------------------------------------------------------------
+  * Phase 1: Pre-requisites & Verification (Pending User Approval)
+      - User installs `cdsapi` (`pip install cdsapi`).
+      - User configures `~/.cdsapirc` with personal token.
+      - Create `D:\ERA5_Raw_Archive`.
+  * Phase 2: Single-Year Verification Run (Year 2023)
+      - Execute test download of Year 2023.
+      - Validate end-to-end preprocessing pipeline on 2023.
+      - Perform 2023 vs 2024 cross-regime validation.
+  * Phase 3: Recent Decade (2015–2022, 8 years)
+      - Run batch downloads for 2015–2022.
+  * Phase 4: Full Multi-Decadal Historical Sweep (1995–2014, 20 years)
+      - Complete remaining historical years.
+      - Concatenate into 30-year master NetCDF archive.
+================================================================================

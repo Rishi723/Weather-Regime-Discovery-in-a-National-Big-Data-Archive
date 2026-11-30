@@ -1,0 +1,64 @@
+================================================================================
+  WEATHER REGIME DISCOVERY IN A NATIONAL BIG DATA ARCHIVE (SIH26069)
+  TASK 6B: 2023 ERA5 PREPROCESSING & INDEPENDENT VALIDATION REPORT
+  Generated: 2026-11-27 22:49:30
+================================================================================
+
+1. EXECUTIVE SUMMARY:
+   - Target Year           : 2023 (Non-leap year)
+   - Raw GRIB Archive      : D:\ERA5_Raw_Archive\era5_india_hourly_2023.grib
+   - Raw GRIB Size         : 1,861,552,560 bytes (1.734 GB)
+   - Raw GRIB SHA-256      : c59c859b083bca5d192e133a00b93a9d05d34a03a89fc98914fe319e6a54fff8
+   - Processed NetCDF      : D:\ERA5_Raw_Archive\processed\era5_india_daily_2023.nc
+   - Processed NetCDF Size : 146,352,433 bytes (139.57 MB)
+   - Processed SHA-256     : 563dde8b5fd8cd16e52069ee9921736f547a7f40a613e3d7e43808cd6bff5c70
+   - Execution Time        : 109.9 seconds
+   - Peak RAM Usage        : 3,987.7 MB (~3.89 GB)
+   - Remaining D: Space    : 335,944,765,440 bytes (~312.87 GB free)
+   - Processing Status     : COMPLETED
+   - Validation Status     : PASSED (Zero violations)
+
+2. TEMPORAL & SPATIAL COVERAGE:
+   - Temporal Dimension    : 365 daily UTC calendar days (2023-01-01 to 2023-12-31)
+   - Date Continuity       : 0 gaps, 0 duplicate timestamps (100% complete)
+   - Spatial Dimensions    : 125 latitude x 121 longitude grid points (15,125 cells)
+   - Spatial Bounds        : 6.0°N to 37.0°N, 68.0°E to 98.0°E (0.25° resolution)
+   - Coordinate Matching   : Exact bitwise match with 2024 pilot grid (max diff = 0.00e+00)
+
+3. PHYSICAL FORMULATIONS & CONVENTIONS:
+   - Temperature & Dewpoint: Kelvin -> Celsius (T - 273.15)
+   - Relative Humidity     : August-Roche-Magnus approximation (identical to 2024 pilot)
+                             es(T) = 6.112 * exp(17.67 * T / (T + 243.5))
+                             e(Td) = 6.112 * exp(17.67 * Td / (Td + 243.5))
+                             RH = clip(100.0 * e(Td) / es(T), 0.0, 100.0) %
+   - Sea Level Pressure    : Pa -> hPa (msl / 100.0)
+   - Wind Speed & Vectors  : Hourly ws = sqrt(u10^2 + v10^2); daily means of ws, u10, v10
+   - Cloud Cover           : Daily mean total cloud cover fraction (0 to 1)
+   - Daily Precipitation   : Sum of 24 discrete 1-hour interval accumulations (tp * 1000.0 mm/day)
+   - UTC Grouping          : Exactly 24 intervals per calendar day (00:00 to 23:00 UTC)
+
+4. PHYSICAL RANGES & STATISTICAL AUDIT (60,726,875 VALUES):
+   - Missing / NaN Values  : 0 (Across all 11 variables)
+   - Infinite Values       : 0 (Across all 11 variables)
+   - Temperature Min Range : [-49.65°C, 36.64°C]
+   - Temperature Mean Range: [-39.51°C, 40.38°C]
+   - Temperature Max Range : [-33.24°C, 47.86°C]
+   - Temperature Ordering  : 0 violations of (daily_min <= daily_mean <= daily_max)
+   - MSL Pressure Range    : [974.55 hPa, 1055.73 hPa]
+   - Precipitation Range   : [0.00 mm/d, 427.89 mm/d] (Annual mean: 3.65 mm/d)
+   - Relative Humidity     : [4.7%, 100.0%] (Annual mean: 70.7%)
+   - Wind Speed Range      : [0.05 m/s, 25.74 m/s] (Annual mean: 3.44 m/s)
+   - Wind Consistency      : 0 violations of (ws_mean >= sqrt(u_mean^2 + v_mean^2))
+
+5. INDEPENDENT RAW-GRIB PRECIPITATION CROSS-CHECK:
+   - 2023-01-15 (Winter)   : NetCDF daily sum matches raw GRIB 24h sum with 0.000000e+00 mm diff
+   - 2023-07-15 (SW Monsoon): NetCDF daily sum matches raw GRIB 24h sum with 0.000000e+00 mm diff
+   - 2023-10-15 (Post-Mon) : NetCDF daily sum matches raw GRIB 24h sum with 0.000000e+00 mm diff
+
+6. TWO-YEAR SCHEMA & METADATA COMPATIBILITY (2023 vs 2024):
+   - Variable Inventories  : 100% Identical (11 physical variables)
+   - Attribute Units       : 100% Identical ('degree_Celsius', 'percent', 'mm', 'm s**-1', 'hPa', '1')
+   - Coordinate Grids      : 100% Numerical Identity
+   - Temporal Continuity   : 2023-12-31 -> 2024-01-01 (Continuous 1-day boundary)
+   - 2024 File Protection  : Verified intact and unmodified on C: and D: drives
+================================================================================

@@ -1,0 +1,19 @@
+# Central Project Configuration
+# Smart India Hackathon 2026 — SIH26069
+project:
+  name: "Weather Regime Discovery in a National Big Data Archive"
+  problem_id: "SIH26069"
+  organization: "Ministry of Earth Sciences (MoES)"
+  random_seed: 42
+
+paths:
+  canonical_root: "C:\\Users\\kodavalisravya\\OneDrive\\Desktop\\U.S.L\\Weather_Regime_Discovery"
+  data_dir: "data"
+  outputs_dir: "outputs"
+  reports_dir: "reports"
+  models_dir: "models"
+  configs_dir: "configs"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

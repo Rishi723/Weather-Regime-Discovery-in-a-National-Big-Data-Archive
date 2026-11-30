@@ -1,0 +1,102 @@
+================================================================================
+  WEATHER REGIME DISCOVERY IN A NATIONAL BIG DATA ARCHIVE (SIH26069)
+  TASK 6A: HISTORICAL ARCHIVE STORAGE & PRE-FLIGHT READINESS REPORT
+  Study Period : 1995–2024 (30 Years Provisional)
+  Generated    : 2026-11-16
+================================================================================
+
+--------------------------------------------------------------------------------
+1. VERIFIED LOCATIONS OF EXISTING 2024 PILOT ARTIFACTS
+--------------------------------------------------------------------------------
+  * Raw 2024 GRIB Dataset:
+      Location   : C:\Users\kodavalisravya\OneDrive\Desktop\U.S.L\data.grib
+      Size       : 1,866,652,704 bytes (1.74 GB)
+      Status     : Verified intact, read-only protected, preserved.
+  * Processed 2024 Daily NetCDF Dataset:
+      Location   : C:\Users\kodavalisravya\OneDrive\Desktop\U.S.L\Weather_Regime_Discovery\data\processed\era5_india_daily_2024.nc
+      Mirrored   : C:\Users\kodavalisravya\OneDrive\Desktop\U.SL_Dataset\Weather_Regime_Discovery\data\processed\era5_india_daily_2024.nc
+      Size       : 145,644,444 bytes (138.90 MB)
+      Status     : Fully audited and mathematically validated (Task 3 & Task 5A).
+
+--------------------------------------------------------------------------------
+2. SYSTEM STORAGE CAPACITY AUDIT ACROSS ALL DRIVES
+--------------------------------------------------------------------------------
+  Drive | File System | Total Capacity | Used Space   | Free Space   | Free %  | Suitability for 30-Year Raw Archive
+  ------|-------------|----------------|--------------|--------------|---------|------------------------------------
+  C:\   | NTFS        | 224.59 GB      | 209.85 GB    |  14.74 GB    |   6.6%  | INSUFFICIENT for simultaneous raw storage
+  D:\   | NTFS        | 316.73 GB      |   0.10 GB    | 316.63 GB    | 100.0%  | IDEAL PRIMARY ARCHIVE (>300 GB headroom)
+  E:\   | NTFS        | 390.62 GB      |   0.93 GB    | 389.69 GB    |  99.8%  | EXCELLENT ALTERNATIVE (>380 GB headroom)
+  G:\   | FAT32       | 224.59 GB      | 210.58 GB    |  14.01 GB    |   6.2%  | INSUFFICIENT (File size limit hazard on FAT32)
+
+--------------------------------------------------------------------------------
+3. 30-YEAR STORAGE REQUIREMENTS & SAFETY MARGIN CALCULATIONS
+--------------------------------------------------------------------------------
+  Based on verified empirical measurements of the 2024 pilot data:
+    - 1 Year Hourly Raw GRIB (7 vars, 8,760–8,784 steps, 125x121 grid) : 1.74 GB
+    - 1 Year Daily Processed NetCDF4 (11 variables, zlib compression)   : 138.90 MB (0.136 GB)
+    - 1 Year cfgrib Index Files / Working Buffer                        : ~0.05 GB
+
+  Storage Scenarios for 30 Years (1995–2024 Inclusive = 30 Years):
+  
+  [SCENARIO A: Simultaneous Full Raw Archive Storage (Recommended on Drive D: or E:)]
+    * 30 Raw GRIB Files (30 x 1.74 GB)             :  52.15 GB
+    * 30 Yearly Processed NetCDFs (30 x 0.136 GB)   :   4.07 GB
+    * Master 30-Year Combined Daily NetCDF Archive  :   4.68 GB
+    * Temporary Working Space, Index Files, Scratch :  10.00 GB
+    * TOTAL SIMULTANEOUS REQUIREMENT                :  70.90 GB
+    * RECOMMENDED SAFETY MARGIN (25% buffer)        :  88.62 GB
+    
+    CRITICAL DISK ASSESSMENT:
+    - Drive C: CANNOT accommodate Scenario A (14.74 GB free << 70.90 GB required).
+      Attempting to download all 30 GRIB files to C: will exhaust disk space and fail.
+    - Drive D:\ (316.63 GB free) or Drive E:\ (389.69 GB free) has over 4x the required
+      capacity, providing a massive safety margin (>225 GB free buffer).
+
+  [SCENARIO B: Sequential Streamlined Processing (Fallback if restricted to Drive C:)]
+    * Strategy: Download Year Y -> Process Daily NetCDF (139 MB) -> Verify NetCDF ->
+      Delete/Offload Raw GRIB -> Proceed to Year Y+1.
+    * Peak Storage at any moment: 1 Raw GRIB (1.74 GB) + Cumulative NetCDFs (up to 4.07 GB)
+      + Scratch (5 GB) = ~10.8 GB to 15.5 GB.
+    * Safety Margin on C:: Very tight (14.74 GB vs ~15.5 GB peak). Highly risky on C:.
+
+--------------------------------------------------------------------------------
+4. RAM & COMPUTE FEASIBILITY
+--------------------------------------------------------------------------------
+  * System RAM Status:
+      Total Physical RAM : 15.69 GB
+      Currently Available: 1.17 GB to 1.43 GB (~92% utilized by background OS/apps)
+  * Memory Feasibility Verdict:
+      - Ingesting all 30 years into RAM simultaneously: IMPOSSIBLE (requires >50 GB RAM, OOM crash).
+      - Yearly Batch Processing: HIGHLY FEASIBLE. Each yearly batch processes an array
+        of size (365/366, 125, 121), which requires only ~240 MB of memory in float32.
+        Yearly batch execution safely fits within available RAM without memory pressure.
+
+--------------------------------------------------------------------------------
+5. CDS API DEPENDENCIES & AUTHENTICATION AUDIT
+--------------------------------------------------------------------------------
+  * cdsapi Package Status:
+      NOT installed in virtual environment.
+      Action Required: Run 'pip install cdsapi' inside the virtual environment.
+  * Authentication Configuration:
+      File Checked: C:\Users\kodavalisravya\.cdsapirc
+      Status      : NOT FOUND.
+      Action Required:
+        The user must configure their Copernicus Climate Data Store (CDS) credentials:
+        Create file: C:\Users\kodavalisravya\.cdsapirc
+        Format:
+          url: https://cds.climate.copernicus.eu/api
+          key: <USER-PERSONAL-ACCESS-TOKEN>
+        Note: The team adheres strictly to security rules: credentials will never be
+        printed, logged, or exposed.
+
+--------------------------------------------------------------------------------
+6. PROPOSED FIRST DOWNLOAD YEAR & ROADMAP
+--------------------------------------------------------------------------------
+  * Proposed First Year to Download: **2023** (or **1995** for historical boundary).
+    - Rationale for 2023: Immediately adjacent to the validated 2024 pilot.
+      Allows instant 2-year cross-validation, stability testing, and validation of the
+      yearly batch preprocessing script before initiating the full multi-decadal sweep.
+  * Download Target Location:
+      D:\ERA5_Raw_Archive\ (utilizing Drive D:'s 316.6 GB free space).
+================================================================================
+

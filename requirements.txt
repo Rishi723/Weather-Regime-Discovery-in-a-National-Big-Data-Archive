@@ -1,0 +1,26 @@
+# Weather Regime Discovery - Dependencies
+# ERA5 / GRIB data handling
+xarray
+cfgrib
+eccodes
+netCDF4
+
+# Data analysis
+pandas
+numpy
+scipy
+
+# Visualization
+matplotlib
+seaborn
+
+# Machine learning
+scikit-learn
+
+# Jupyter
+jupyter
+ipykernel
+
+# Utilities
+tqdm
+

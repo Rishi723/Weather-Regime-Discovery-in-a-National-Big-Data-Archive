@@ -1,0 +1,53 @@
+# ERA5 Dataset & Meteorological Domain Configuration
+era5:
+  archive_root: "D:\\ERA5_Raw_Archive"
+  processed_root: "D:\\ERA5_Raw_Archive\\processed"
+  raw_file_pattern: "era5_india_hourly_{year}.grib"
+  processed_file_pattern: "era5_india_daily_{year}.nc"
+
+domain:
+  north: 37.0
+  south: 6.0
+  west: 68.0
+  east: 98.0
+  resolution_deg: 0.25
+  lat_points: 125
+  lon_points: 121
+  total_spatial_points: 15125
+
+variables_raw:
+  - "t2m"
+  - "d2m"
+  - "tp"
+  - "u10"
+  - "v10"
+  - "msl"
+  - "tcc"
+
+features_daily:
+  - "temperature_mean"
+  - "temperature_min"
+  - "temperature_max"
+  - "dewpoint_mean"
+  - "relative_humidity_mean"
+  - "precipitation_total_mm"
+  - "wind_speed_mean"
+  - "wind_u_mean"
+  - "wind_v_mean"
+  - "mean_sea_level_pressure_hpa"
+  - "cloud_cover_mean"
+
+features_core_pca:
+  - "temperature_mean"
+  - "relative_humidity_mean"
+  - "precipitation_total_mm"
+  - "wind_u_mean"
+  - "wind_v_mean"
+  - "mean_sea_level_pressure_hpa"
+
+features_auxiliary:
+  - "temperature_min"
+  - "temperature_max"
+  - "dewpoint_mean"
+  - "wind_speed_mean"
+  - "cloud_cover_mean"

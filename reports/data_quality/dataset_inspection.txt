@@ -1,0 +1,156 @@
+============================================================================
+  WEATHER REGIME DISCOVERY — ERA5 GRIB DATASET INSPECTION REPORT
+  Generated: 2026-11-13 19:32:21
+  Project  : Smart India Hackathon 2026 (SIH26069)
+============================================================================
+
+----------------------------------------------------------------------------
+1. FILE INFORMATION
+----------------------------------------------------------------------------
+  File path      : C:\Users\kodavalisravya\OneDrive\Desktop\U.S.L\data.grib
+  File size      : 1780.18 MB (1,866,652,704 bytes)
+  Format         : WMO GRIB Edition 1 / 2 (ERA5 Reanalysis)
+
+----------------------------------------------------------------------------
+2. GRIB MESSAGE GROUPS AND PARAMETERS
+----------------------------------------------------------------------------
+  Opening GRIB message groups using cfgrib backend...
+  Number of distinct GRIB message groups: 2
+
+  --- Group 0 ---
+    Variables      : ['msl', 'tcc', 'u10', 'v10', 't2m', 'd2m']
+    Dimensions     : {'time': 8784, 'latitude': 125, 'longitude': 121}
+    Coordinates    : ['number', 'time', 'step', 'surface', 'latitude', 'longitude', 'valid_time']
+      Variable     : msl
+        Description: Mean sea level pressure
+        Units      : Pa
+        Shape      : (8784, 125, 121)
+        Dimensions : ('time', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : 100968.0000
+        Sample max : 104787.5000
+        Sample NaNs: 0 / 15125
+      Variable     : tcc
+        Description: Total cloud cover
+        Units      : (0 - 1)
+        Shape      : (8784, 125, 121)
+        Dimensions : ('time', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : 0.0000
+        Sample max : 1.0000
+        Sample NaNs: 0 / 15125
+      Variable     : u10
+        Description: 10 metre U wind component
+        Units      : m s**-1
+        Shape      : (8784, 125, 121)
+        Dimensions : ('time', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : -6.9944
+        Sample max : 5.5310
+        Sample NaNs: 0 / 15125
+      Variable     : v10
+        Description: 10 metre V wind component
+        Units      : m s**-1
+        Shape      : (8784, 125, 121)
+        Dimensions : ('time', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : -8.6038
+        Sample max : 5.0553
+        Sample NaNs: 0 / 15125
+      Variable     : t2m
+        Description: 2 metre temperature
+        Units      : K
+        Shape      : (8784, 125, 121)
+        Dimensions : ('time', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : 233.2378
+        Sample max : 301.5913
+        Sample NaNs: 0 / 15125
+      Variable     : d2m
+        Description: 2 metre dewpoint temperature
+        Units      : K
+        Shape      : (8784, 125, 121)
+        Dimensions : ('time', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : 230.3298
+        Sample max : 298.0915
+        Sample NaNs: 0 / 15125
+
+  --- Group 1 ---
+    Variables      : ['tp']
+    Dimensions     : {'time': 733, 'step': 12, 'latitude': 125, 'longitude': 121}
+    Coordinates    : ['number', 'time', 'step', 'surface', 'latitude', 'longitude', 'valid_time']
+      Variable     : tp
+        Description: Total precipitation
+        Units      : m
+        Shape      : (733, 12, 125, 121)
+        Dimensions : ('time', 'step', 'latitude', 'longitude')
+        Data Type  : float32
+        Sample min : 0.0000
+        Sample max : 0.0085
+        Sample NaNs: 75625 / 181500
+
+----------------------------------------------------------------------------
+3. EXPECTED VARIABLE VERIFICATION
+----------------------------------------------------------------------------
+  PRESENT [OK]     : t2m   | 2 metre temperature              | Group 0 | Units: K
+  PRESENT [OK]     : d2m   | 2 metre dewpoint temperature     | Group 0 | Units: K
+  PRESENT [OK]     : tp    | Total precipitation              | Group 1 | Units: m
+  PRESENT [OK]     : u10   | 10 metre U wind component        | Group 0 | Units: m s**-1
+  PRESENT [OK]     : v10   | 10 metre V wind component        | Group 0 | Units: m s**-1
+  PRESENT [OK]     : msl   | Mean sea level pressure          | Group 0 | Units: Pa
+  PRESENT [OK]     : tcc   | Total cloud cover                | Group 0 | Units: (0 - 1)
+
+  No unexpected extra variables found.
+
+  --> SUCCESS: All 7 expected meteorological variables are present.
+
+----------------------------------------------------------------------------
+4. TEMPORAL COVERAGE AND CONTINUITY
+----------------------------------------------------------------------------
+  Start Timestamp        : 2023-12-31T19:00:00
+  End Timestamp          : 2025-01-01T06:00:00
+  Total Unique Timestamps: 8,796
+  Years Detected         : [2023, 2024, 2025]
+  Year 2024 Check       : PASS (2024 is confirmed present)
+  Total Calendar Dates   : 368
+  Calendar Dates in 2024 : 366 (Expected 366 for leap year 2024)
+  Daily Completeness     : 100.0% (all 366 days present, Jan 01 to Dec 31, 2024)
+  Hourly Cadence         : min 5h, max 24h per day
+  Days with Full 24 Hours: 366 / 368 days (99.5%)
+  Expected Hours (Leap)  : 8,784
+  Temporal Continuity    : COMPLETE (8,796 >= 8,784 points)
+
+----------------------------------------------------------------------------
+5. SPATIAL COVERAGE AND RESOLUTION
+----------------------------------------------------------------------------
+  Latitude Bounds        : 6.0000°N to 37.0000°N (125 grid points)
+  Longitude Bounds       : 68.0000°E to 98.0000°E (121 grid points)
+  Total Spatial Grid     : 125 × 121 = 15,125 cells per time step
+  Spatial Resolution     : 0.25° latitude × 0.25° longitude (~28 km ERA5 standard)
+  Geographic Domain Check: PASS (Matches specified India domain: 6°N-37°N, 68°E-98°E)
+
+----------------------------------------------------------------------------
+6. METEOROLOGICAL & DATA ARCHITECTURE OBSERVATIONS
+----------------------------------------------------------------------------
+  * Group 0 (Instantaneous Surface Parameters):
+    - Variables: ['msl', 'tcc', 'u10', 'v10', 't2m', 'd2m']
+    - Dims: time=8784, lat=125, lon=121
+    - Time coordinate is 1D (hourly instantaneous measurements, 366 days × 24h = 8,784 steps).
+
+  * Group 1 (Precipitation Flux):
+    - Variable: ['tp'] (Total Precipitation in metres)
+    - Dims: time=733, step=12, lat=125, lon=121
+    - In ERA5 GRIB architecture, total precipitation is an accumulated forecast quantity
+      stored across 12-hour forecast windows (733 base runs × 12 accumulation steps = 8,796 slices).
+    - Preprocessing note: daily total precipitation must be derived by taking the de-accumulated
+      differences or taking the 24-hour accumulation sum per day, converted from metres to millimetres (mm).
+
+============================================================================
+7. INSPECTION VERDICT
+============================================================================
+  Dataset Integrity      : VALIDATED
+  Expected Variables     : 7 / 7 PRESENT
+  Year 2024 Coverage     : COMPLETE (All 366 days present)
+  Ready for Preprocessing: YES
+============================================================================

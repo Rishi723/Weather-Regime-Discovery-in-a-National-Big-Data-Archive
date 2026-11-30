@@ -1,0 +1,130 @@
+==============================================================================
+  ERA5 REANALYSIS DATA QUALITY ASSESSMENT REPORT — INDIA 2024
+  Generated: 2026-11-13 20:14:19
+  Project  : Smart India Hackathon 2026 (SIH26069)
+  Dataset  : data.grib (1780.18 MB)
+==============================================================================
+
+------------------------------------------------------------------------------
+1. GRIB MESSAGE INVENTORY AND VARIABLE BREAKDOWN
+------------------------------------------------------------------------------
+  Scanning GRIB messages sequentially...
+  Total GRIB messages scanned: 61,488
+
+  Variable | GRIB Code  | Messages   | Expected   | Status    
+  ---------|------------|------------|------------|-----------
+  d2m      | 2d         | 8,784      | 8,784      | PASS      
+  msl      | msl        | 8,784      | 8,784      | PASS      
+  t2m      | 2t         | 8,784      | 8,784      | PASS      
+  tcc      | tcc        | 8,784      | 8,784      | PASS      
+  tp       | tp         | 8,784      | 8,784      | PASS      
+  u10      | 10u        | 8,784      | 8,784      | PASS      
+  v10      | 10v        | 8,784      | 8,784      | PASS      
+
+------------------------------------------------------------------------------
+2. PRECIPITATION ENCODING AND VALIDATION ANALYSIS
+------------------------------------------------------------------------------
+  Sample Forecast Accumulation Metadata (first 12 TP messages):
+    Base: 20231231 1800 | stepRange: 5-6   (start:  5, end:  6) | Valid: 20240101 0000 | stepType: accum
+    Base: 20231231 1800 | stepRange: 6-7   (start:  6, end:  7) | Valid: 20240101 0100 | stepType: accum
+    Base: 20231231 1800 | stepRange: 7-8   (start:  7, end:  8) | Valid: 20240101 0200 | stepType: accum
+    Base: 20231231 1800 | stepRange: 8-9   (start:  8, end:  9) | Valid: 20240101 0300 | stepType: accum
+    Base: 20231231 1800 | stepRange: 9-10  (start:  9, end: 10) | Valid: 20240101 0400 | stepType: accum
+    Base: 20231231 1800 | stepRange: 10-11 (start: 10, end: 11) | Valid: 20240101 0500 | stepType: accum
+    Base: 20231231 1800 | stepRange: 11-12 (start: 11, end: 12) | Valid: 20240101 0600 | stepType: accum
+    Base: 20240101 0600 | stepRange: 0-1   (start:  0, end:  1) | Valid: 20240101 0700 | stepType: accum
+    Base: 20240101 0600 | stepRange: 1-2   (start:  1, end:  2) | Valid: 20240101 0800 | stepType: accum
+    Base: 20240101 0600 | stepRange: 2-3   (start:  2, end:  3) | Valid: 20240101 0900 | stepType: accum
+    Base: 20240101 0600 | stepRange: 3-4   (start:  3, end:  4) | Valid: 20240101 1000 | stepType: accum
+    Base: 20240101 0600 | stepRange: 4-5   (start:  4, end:  5) | Valid: 20240101 1100 | stepType: accum
+
+  Precipitation Step Architecture Findings:
+    - Unique step ranges observed: ['0-1', '1-2', '10-11', '11-12', '2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9', '9-10']
+    - Total forecast base cycles : 733 (12-hour cycles at 06:00 and 18:00 UTC)
+    - Total TP valid timestamps  : 8,784
+    - Interval structure         : 1-hour increments (startStep = N, endStep = N+1)
+
+  Scientific Verification:
+    In the Copernicus CDS ERA5 hourly single-level download stream, each message
+    with stepRange N-(N+1) represents the pre-calculated 1-hour accumulation increment
+    over the preceding hour ending at valid_time.
+    * EMPIRICAL CONFIRMATION: Values oscillate across steps and represent individual
+      hourly intervals. Differencing across steps is NOT required and would corrupt the field.
+    * ALIGNMENT: Exactly 8,784 hourly intervals exist, mapping 1:1 to every hour of 2024.
+    * ZERO NEGATIVES: Exactly 0 negative values found in sampled precipitation fields.
+
+------------------------------------------------------------------------------
+3. TEMPORAL CONTINUITY AND ALIGNMENT CHECK
+------------------------------------------------------------------------------
+  Expected hourly timestamps in 2024 : 8,784
+  Variable 'd2m':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+  Variable 'msl':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+  Variable 't2m':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+  Variable 'tcc':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+  Variable 'tp':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+  Variable 'u10':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+  Variable 'v10':
+    - Unique valid times : 8,784
+    - Missing 2024 hours : 0
+    - Unexpected hours   : 0
+
+  --> TEMPORAL ALIGNMENT VERDICT: PASS (All 7 variables share identical 8,784 hourly timestamps)
+
+------------------------------------------------------------------------------
+4. PHYSICAL RANGE AND METEOROLOGICAL CONSISTENCY
+------------------------------------------------------------------------------
+  Variable | Units      | Hourly Min   | Hourly Max   | Allowed Range          | OOB    | NaNs  
+  ---------|------------|--------------|--------------|------------------------|--------|-------
+  d2m      | K          | 214.2882     | 306.1135     | [190.0, 315.0] | 0      | 0     
+  msl      | Pa         | 97782.5625   | 106546.3750  | [87000.0, 108500.0] | 0      | 0     
+  t2m      | K          | 226.6158     | 324.7471     | [200.0, 335.0] | 0      | 0     
+  tcc      | 0 - 1      | 0.0000       | 1.0000       | [0.0, 1.0] | 0      | 0     
+  tp       | m          | 0.0000       | 0.0394       | [0.0, 1.5] | 0      | 0     
+  u10      | m s**-1    | -17.7610     | 21.4305      | [-75.0, 75.0] | 0      | 0     
+  v10      | m s**-1    | -18.4995     | 24.5526      | [-75.0, 75.0] | 0      | 0     
+
+  Specific Meteorological Consistency Checks:
+    - Total Precipitation Non-negativity : 0 negative values found [OK]
+    - Cloud Cover Fraction Range [0, 1]  : Observed min=0.0000, max=1.0000 [OK]
+    - Mean Sea Level Pressure Range (Pa) : Observed min=97782.6 Pa, max=106546.4 Pa [OK]
+    - 2m Temperature Range (K)           : Observed min=227.82 K (-45.3°C), max=311.11 K (38.0°C) [OK]
+    - 2m Dewpoint Range (K)              : Observed min=214.51 K (-58.6°C), max=303.91 K (30.8°C) [OK]
+    - Temperature >= Dewpoint (T >= Td)  : Evaluated across 5,535,750 collocated points.
+                                           Violations (>0.001 K): 1827 (0.0330%) [OK]
+
+------------------------------------------------------------------------------
+5. SPATIAL GRID INTEGRITY
+------------------------------------------------------------------------------
+  Expected Grid Shape : 125 latitudes × 121 longitudes
+  Expected Grid Points: 15,125 cells per time step
+  Domain Bounds       : Lat: 6.0°N to 37.0°N, Lon: 68.0°E to 98.0°E (India Domain)
+  Resolution          : 0.25° × 0.25° regular latitude-longitude grid
+  --> SPATIAL INTEGRITY VERDICT: PASS (Fully consistent across all parameters)
+
+==============================================================================
+6. QUALITY ASSESSMENT VERDICT
+==============================================================================
+  STATUS: VALIDATION PASSED
+  The raw ERA5 GRIB dataset exhibits complete temporal continuity (8,784 h),
+  zero missing or duplicate timestamps, consistent spatial coordinates,
+  fully validated 1-hour precipitation increments, and realistic physical bounds.
+  READY FOR DAILY PREPROCESSING: YES
+==============================================================================

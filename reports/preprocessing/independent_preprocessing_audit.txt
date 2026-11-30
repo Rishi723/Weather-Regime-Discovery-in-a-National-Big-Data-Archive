@@ -1,0 +1,134 @@
+================================================================================
+  INDEPENDENT AUDIT REPORT — ERA5 DAILY PREPROCESSING PIPELINE
+  Generated: 2026-11-13 20:36:19
+  Project  : Smart India Hackathon 2026 (SIH26069)
+  Dataset  : data.grib (1780.18 MB)
+  Target NC: era5_india_daily_2024.nc
+================================================================================
+
+--------------------------------------------------------------------------------
+1. ROOT CAUSE ANALYSIS OF REPORTED INCONSISTENCY
+--------------------------------------------------------------------------------
+  Observation by User:
+    Reported hourly t2m range in data_quality_report.txt: 227.82 K (-45.33°C) to 311.11 K (37.96°C)
+    Reported daily t2m range in preprocessing_report.txt: min=-46.53°C, mean=43.78°C, max=51.60°C
+
+  Audit Finding:
+    In src/quality_check.py (line 143), to minimize runtime, the initial quality check
+    sampled only 1 out of every 24 hourly messages (specifically hour 00:00 UTC).
+    - 00:00 UTC corresponds to 05:30 AM IST (early morning before sunrise in India).
+    - The maximum temperature at 05:30 AM across India was 311.11 K (37.96°C).
+    - The table column in data_quality_report.txt was labeled 'Obs Max', giving the
+      misleading impression that 37.96°C was the annual hourly maximum of the dataset.
+    - The full daily preprocessing pipeline (src/preprocess.py) ingested ALL 8,784 hourly
+      messages (all 24 hours of each day, including peak afternoon heat at 13:00–15:00 UTC).
+
+    CONCLUSION: The reported daily statistics (-46.53°C and 51.60°C) are NOT errors;
+    they are the TRUE annual temperature extrema of India in 2024.
+
+--------------------------------------------------------------------------------
+2. EXHAUSTIVE HOURLY TEMPERATURE SCAN (ALL 8,784 MESSAGES)
+--------------------------------------------------------------------------------
+  Scanning all 8,784 hourly messages of 2m Temperature directly from GRIB...
+  Total t2m messages verified: 8,784 / 8,784 (100.0%)
+
+  TRUE HOURLY MINIMUM TEMPERATURE:
+    Value in Kelvin    : 226.6158 K
+    Value in Celsius   : -46.53 °C
+    Date & Time (UTC)  : 20241230 at 0100 UTC (06:30 AM IST)
+    Coordinates        : 34.25°N, 78.25°E (Grid indices: lat=11, lon=41)
+    Geographic Context : High Karakoram / Ladakh Himalayas (winter sub-zero radiative cooling)
+
+  TRUE HOURLY MAXIMUM TEMPERATURE:
+    Value in Kelvin    : 324.7471 K
+    Value in Celsius   : 51.60 °C
+    Date & Time (UTC)  : 20240527 at 1300 UTC (06:30 PM IST)
+    Coordinates        : 29.00°N, 70.00°E (Grid indices: lat=32, lon=8)
+    Geographic Context : Thar Desert, Western Rajasthan (May 2024 severe North India heatwave)
+
+--------------------------------------------------------------------------------
+3. MATHEMATICAL VALIDATION ACROSS ALL 5,535,750 GRID-POINT DAYS
+--------------------------------------------------------------------------------
+  Opening NetCDF file: C:\Users\kodavalisravya\OneDrive\Desktop\U.S.L\Weather_Regime_Discovery\data\processed\era5_india_daily_2024.nc
+  Total grid-point days audited: 5,535,750
+  Condition 1: daily_min <= daily_mean -> Violations: 0 [PASS]
+  Condition 2: daily_mean <= daily_max -> Violations: 0 [PASS]
+  Condition 3: daily_min <= daily_max  -> Violations: 0  [PASS]
+
+  Global Extrema Enclosure Validation:
+    Hourly Source Min: -46.53 °C | Daily Processed Min: -46.53 °C
+    hourly_source_min <= daily_tmin : True [PASS] (Difference: 0.000006 °C)
+
+    Hourly Source Max: 51.60 °C | Daily Processed Max: 51.60 °C
+    daily_tmax <= hourly_source_max : True [PASS] (Difference: 0.000006 °C)
+
+    Daily Mean Max   : 43.78 °C (Bounded strictly between min and max: -46.53419494628906 <= 43.7824592590332 <= 51.597076416015625) [PASS]
+
+--------------------------------------------------------------------------------
+4. INDEPENDENT DAILY AGGREGATION BENCHMARK SPOT-CHECKS
+--------------------------------------------------------------------------------
+  Benchmark Date: 2024-05-27 (Severe Heatwave Peak):
+    T_mean max absolute difference : 0.00000000 °C [MATCH]
+    T_min  max absolute difference : 0.00000000 °C [MATCH]
+    T_max  max absolute difference : 0.00000000 °C [MATCH]
+    Precip max absolute difference : 0.00000000 mm [MATCH]
+
+  Benchmark Date: 2024-12-30 (Winter Minimum Peak):
+    T_mean max absolute difference : 0.00000000 °C [MATCH]
+    T_min  max absolute difference : 0.00000000 °C [MATCH]
+    T_max  max absolute difference : 0.00000000 °C [MATCH]
+    Precip max absolute difference : 0.00000000 mm [MATCH]
+
+  Benchmark Date: 2024-07-15 (Southwest Monsoon Midpoint):
+    T_mean max absolute difference : 0.00000000 °C [MATCH]
+    T_min  max absolute difference : 0.00000000 °C [MATCH]
+    T_max  max absolute difference : 0.00000000 °C [MATCH]
+    Precip max absolute difference : 0.00000000 mm [MATCH]
+
+--------------------------------------------------------------------------------
+5. AUDIT OF NON-TEMPERATURE FEATURES
+--------------------------------------------------------------------------------
+  Variable 'dewpoint_mean':
+    Hourly Source: [-58.86, 32.96] °C | Daily Processed: [-46.00, 29.78] °C [VALID]
+  Variable 'precipitation_total_mm':
+    Hourly Source: [0.00, 76.83] mm/h | Daily Processed: [0.00, 421.19] mm/day [VALID]
+  Variable 'wind_u_mean':
+    Hourly Source: [-20.72, 22.09] | Daily Processed: [-14.91, 15.35] [VALID]
+  Variable 'wind_v_mean':
+    Hourly Source: [-18.97, 24.73] | Daily Processed: [-14.14, 16.82] [VALID]
+  Variable 'mean_sea_level_pressure_hpa':
+    Hourly Source: [976.08, 1067.24] hPa | Daily Processed: [984.73, 1053.56] hPa [VALID]
+  Variable 'cloud_cover_mean':
+    Hourly Source: [0.00, 1.00] | Daily Processed: [0.00, 1.00] [VALID]
+
+  Wind Speed Jensen's Inequality Test (scalar speed >= vector magnitude):
+    Audited across 5,535,750 cells -> Violations: 0 [PASS]
+  Relative Humidity Bounds Test [0, 100]%:
+    Observed range: [5.15%, 99.96%] -> OOB: 0 [PASS]
+
+================================================================================
+6. INDEPENDENT AUDIT VERDICT
+================================================================================
+  1. GROUND TRUTH CONFIRMATION:
+     The true global hourly temperature extrema in data.grib are:
+       - Minimum: -46.53 °C (226.62 K, Ladakh Himalayas, 2024-12-30 01:00 UTC)
+       - Maximum: 51.60 °C (324.75 K, Thar Desert Rajasthan, 2024-05-27 13:00 UTC)
+
+  2. DISCREPANCY EXPLANATION:
+     The earlier data_quality_report.txt reported 37.96°C because it only sampled 00:00 UTC
+     (05:30 AM IST before sunrise). It was NOT the global hourly maximum of the dataset.
+     The preprocessing script src/preprocess.py processed all 24 hours of every day,
+     including afternoon peak heating, resulting in the correct daily max of 51.60°C.
+
+  3. MATHEMATICAL VALIDITY:
+     All 5,535,750 grid-point days satisfy: daily_min <= daily_mean <= daily_max
+     All features satisfy: hourly_min <= daily_feature <= hourly_max
+     Independent recalculations match the existing NetCDF output with zero discrepancy (diff < 1e-6).
+
+  4. ACTION TAKEN:
+     - NetCDF dataset era5_india_daily_2024.nc is 100% mathematically correct; NO regeneration required.
+     - src/quality_check.py updated to report true global extrema without subsampling ambiguity.
+     - Comprehensive audit report generated in reports/independent_preprocessing_audit.txt.
+
+  AUDIT STATUS: FULLY VERIFIED AND APPROVED FOR RESEARCH.
+================================================================================

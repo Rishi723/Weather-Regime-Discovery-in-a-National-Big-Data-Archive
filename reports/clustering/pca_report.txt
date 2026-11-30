@@ -1,0 +1,116 @@
+================================================================================
+  WEATHER REGIME DISCOVERY — EMPIRICAL ORTHOGONAL FUNCTION (EOF/PCA) REPORT
+  Project  : Smart India Hackathon 2026 (SIH26069)
+  Domain   : India Region (6°N–37°N, 68°E–98°E, 0.25° resolution, 15,125 grid cells)
+  Dataset  : era5_india_daily_2024.nc (366 daily observations)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. FEATURE ENGINEERING & PREPARATION SUMMARY
+--------------------------------------------------------------------------------
+  * Core Input Variables (6):
+      1. temperature_mean          (°C)
+      2. relative_humidity_mean    (%)
+      3. precipitation_total_mm    (transformed as log1p(P))
+      4. wind_u_mean               (m/s)
+      5. wind_v_mean               (m/s)
+      6. mean_sea_level_pressure   (hPa)
+  * Temperature Collinearity Decision:
+      Evaluated Pearson correlation between daily temperature_mean, temperature_min,
+      and temperature_max across all space-time points: r > 0.992.
+      To prevent thermal collinearity from dominating atmospheric dynamic variables,
+      only temperature_mean is included in the core PCA feature vector.
+  * Spatial Area Weighting:
+      Grid cell areas decrease towards the poles as cos(lat). Area weights w = sqrt(cos(lat))
+      were applied prior to SVD so that equatorial/tropical cells and sub-tropical cells
+      contribute strictly in proportion to their physical geographical area.
+  * Multi-variate Standardization:
+      Each variable anomaly was scaled by its domain-wide standard deviation sigma_v
+      to render all physical features dimensionless with unit total variance.
+
+--------------------------------------------------------------------------------
+2. ANOMALY COMPUTATION: APPROACH A vs APPROACH B COMPARISON
+--------------------------------------------------------------------------------
+  [Approach A] Grid-point Anomaly relative to Annual Temporal Mean:
+      X_anom(t, y, x) = X(t, y, x) - mean_t(X(y, x))
+      - Weather Signals Retained: Retains both the large-scale astronomical seasonal
+        cycle (monsoon progression, winter vs summer thermal contrast) AND synoptic
+        day-to-day weather fluctuations.
+      - First 2 EOF Modes:
+          EOF1 = 56.17% variance (Monsoon vs Winter seasonal dipole)
+          EOF2 = 9.61% variance (Pre-monsoon thermal setup & onset)
+          Leading 4 Modes Cumulative: 73.20% of total variance.
+
+  [Approach B] Grid-point Anomaly relative to Monthly Climatological Mean:
+      X_anom(t, y, x) = X(t, y, x) - mean_{t in month}(X(y, x))
+      - Weather Signals Retained: Subtracts out the background seasonal mean state,
+        isolating intra-seasonal synoptic weather disturbances (active vs break monsoon
+        spells, western disturbances, cold wave pulses, and cyclonic vortices).
+      - Variance Spectrum: More diffuse variance distribution across higher modes.
+          EOF1 = 16.96% variance
+          EOF2 = 7.98% variance
+          Leading 4 Modes Cumulative: 37.02% of total variance.
+
+--------------------------------------------------------------------------------
+3. EXPLAINED VARIANCE RATIOS AND TRUNCATION CUTOFFS
+--------------------------------------------------------------------------------
+  Variance Threshold | Approach A (Annual Anomaly) | Approach B (Monthly Anomaly)
+  -------------------|----------------------------|-----------------------------
+  Mode 1 Individual  |  56.17%                     |  16.96%
+  Mode 2 Individual  |   9.61%                     |   7.98%
+  Mode 3 Individual  |   5.05%                     |   6.49%
+  Mode 4 Individual  |   2.37%                     |   5.59%
+  Mode 5 Individual  |   1.88%                     |   4.07%
+  Top-4 Cumulative   |  73.20%                     |  37.02%
+  Top-10 Cumulative  |  81.52%                     |  55.44%
+  ~75% Target Cutoff |  5 components (75.08%)       | 28 components (75.06%)
+  ~80% Target Cutoff |  9 components (80.50%)       | 39 components (80.23%)
+  ~85% Target Cutoff | 15 components (85.46%)       | 55 components (85.07%)
+
+--------------------------------------------------------------------------------
+4. NORTH'S RULE OF THUMB & EIGENVALUE SEPARATION
+--------------------------------------------------------------------------------
+  According to North et al. (1982), the sampling error of an eigenvalue lambda_k is:
+      delta_lambda_k = lambda_k * sqrt(2 / N_eff)
+  Because daily atmospheric fields have a temporal autocorrelation timescale of ~3 days,
+  the effective sample size for 366 daily observations is N_eff ~ 122 independent samples.
+  - In Approach A: EOF1 and EOF2 have large eigenvalue separation (delta_lambda_1 does
+    not overlap lambda_2), meaning the primary monsoonal dipole mode is well-separated
+    and statistically degenerate-free. Beyond EOF4, modes become closely packed.
+  - In Approach B: Eigenvalues are more closely spaced; individual modes beyond EOF3
+    exhibit moderate mixing, confirming that intra-seasonal synoptic variability has a
+    broader continuum of spatial scales.
+
+--------------------------------------------------------------------------------
+5. SAMPLE-SIZE LIMITATIONS & OVERFITTING HAZARD IN A 1-YEAR PILOT
+--------------------------------------------------------------------------------
+  CRITICAL SCIENTIFIC ASSESSMENT:
+  1. The present pilot dataset contains only N = 366 daily observations against
+     M = 90,750 spatial variables.
+  2. While the dual SVD mathematically guarantees exact principal axes in the 366-dim
+     subspace, 366 days represent only a single annual cycle (2024).
+  3. Consequently:
+     - Approach A is inherently influenced by the specific 2024 calendar progression
+       (e.g., the intense May 2024 heatwave and Cyclone Remal).
+     - Retaining too many components (e.g. > 25 components) risks fitting high-frequency
+       observational noise or ephemeral local convective systems rather than robust
+       recurrent synoptic weather regimes.
+     - Truncating at 75%-80% variance (5 to 9 components for Annual,
+       28 to 39 for Monthly) strikes the optimal scientific balance
+       between preserving genuine large-scale meteorological structure and preventing
+       overfitting to 2024-specific noise.
+  4. Once expanded to the full 30-year national archive (~11,000 days), the effective
+     sample size will be ~30x larger, eliminating single-year sampling idiosyncrasies
+     and establishing true multidecadal regime recurrence.
+
+--------------------------------------------------------------------------------
+6. CONCLUSION & READY FOR STAGE 3 CLUSTERING
+--------------------------------------------------------------------------------
+  The EOF/PCA pipeline has successfully projected the massive 90,750-dimensional daily
+  spatial state space down to compact, orthogonal Principal Component scores.
+  Artifacts saved:
+    - Scree & Cumulative Variance Plot : outputs/regime_discovery/01_pca_scree_and_cumulative_variance.png
+    - Annual Spatial EOF Patterns       : outputs/regime_discovery/02_eof_spatial_patterns_annual.png
+    - Monthly Spatial EOF Patterns      : outputs/regime_discovery/03_eof_spatial_patterns_monthly.png
+    - Model & Scores Archive            : models/pca_models_and_scores.pkl
+================================================================================

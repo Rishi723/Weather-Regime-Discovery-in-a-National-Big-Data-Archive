@@ -1,0 +1,42 @@
+# Python bytecode & runtime caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Local virtual environment (do not commit)
+venv/
+.venv/
+env/
+
+# Large binary datasets (authoritative copy on D:\ERA5_Raw_Archive)
+*.grib
+*.grib2
+*.nc
+*.npz
+*.idx
+
+# Large trained model checkpoints (>100MB)
+models/*.pkl
+models/*.joblib
+
+# Explicit preservation of directory scaffolding
+!.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+
+# Legacy script backup archive
+src/.legacy_backup/
+
+# Jupyter checkpoint caches
+.ipynb_checkpoints/
+
+# OS & IDE metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,51 @@
+================================================================================
+  WEATHER REGIME DISCOVERY IN A NATIONAL BIG DATA ARCHIVE (SIH26069)
+  TASK 6B: ERA5 2023 DATASET ACQUISITION PRE-FLIGHT REPORT
+  Target Year : 2023 (Non-Leap Year: 365 Days, 8,760 Hourly Timestamps)
+  Generated   : 2026-11-16
+================================================================================
+
+--------------------------------------------------------------------------------
+1. PRE-FLIGHT READINESS SUMMARY
+--------------------------------------------------------------------------------
+  * cdsapi Library Status        : INSTALLED (Version 0.7.7 in Python virtual environment).
+  * Storage Target               : D:\ERA5_Raw_Archive (Drive D: Free Space: 316.63 GB).
+  * 2024 Baseline Status         : PRESERVED & SECURED on D:\ERA5_Raw_Archive\era5_india_hourly_2024.grib
+                                   (SHA256: 0b8338f21eedc1092253f853af25e443f04926ce176fae5ceb7453b9cfb3e90d).
+  * Target File                  : D:\ERA5_Raw_Archive\era5_india_hourly_2023.grib
+  * Expected GRIB Messages       : 8,760 hours x 7 variables = 61,320 messages.
+  * Expected File Size           : ~1.73 GB to 1.76 GB.
+
+--------------------------------------------------------------------------------
+2. CURRENT BLOCKING REQUIREMENT: CDS API AUTHENTICATION
+--------------------------------------------------------------------------------
+  * Authentication Status        : AWAITING USER CREDENTIAL CONFIGURATION.
+  * Checked Path                 : C:\Users\kodavalisravya\.cdsapirc
+  * Finding                      : File does not exist yet.
+  * Official CDS Configuration Instructions (Private Setup):
+      1. Log in to the Copernicus Climate Data Store (CDS):
+         https://cds.climate.copernicus.eu/
+      2. Navigate to your user profile page:
+         https://cds.climate.copernicus.eu/profile
+      3. Accept the Terms of Use / Licence for:
+         "ERA5 hourly data on single levels from 1940 to present"
+      4. Copy your Personal Access Token from the profile page.
+      5. Create the file: C:\Users\kodavalisravya\.cdsapirc
+         with the following two lines:
+         url: https://cds.climate.copernicus.eu/api
+         key: <YOUR-PERSONAL-ACCESS-TOKEN>
+
+  * SECURITY COMMITMENT:
+      Antigravity will NEVER request, print, display, or log your API key.
+      Once you create ~/.cdsapirc, the official cdsapi library will read it directly.
+
+--------------------------------------------------------------------------------
+3. EXECUTION READINESS
+--------------------------------------------------------------------------------
+  * Script Prepared  : src/download_era5_yearly.py
+  * Command to Run   : python src/download_era5_yearly.py --year 2023 --execute
+  * Preprocessor Ready: src/preprocess_yearly.py
+  * Validator Ready  : src/validate_yearly_data.py
+  * Manifest Status  : reports/download_manifest.json (2024 COMPLETED, 2023 PENDING)
+================================================================================
+
